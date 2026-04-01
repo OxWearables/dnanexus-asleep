@@ -110,19 +110,23 @@ This takes 5-10 minutes.
 
 This starts a new job on DNAnexus.
 The job ID shown in the output (e.g. `job-AbCdE12345`) can be used to track its progress in the DNAnexus web interface under the "Monitor" tab.
-Once the job finishes, an `outputs/` folder will be created in your project. You can view its contents with `dx tree outputs/` which should look like this:
+Once the job finishes, an `outputs/` folder will be created in your project. You can view its contents with `dx tree outputs/`.
+
+> Note: `tiny-sample.cwa.gz` is a short recording (~3 hours) that may not contain enough data for full sleep stage classification. With a longer recording (e.g., 7 days), the output should look like this:
 
 ```console
 outputs/
-└── tiny-sample
+└── sample-name
     ├── day_summary.csv
     ├── info.json
     ├── non_wear.npy
+    ├── pred_prob.npy
     ├── predictions.csv
     ├── sleep_block.csv
     ├── ssl_sleep.npy
     ├── summary.json
-    └── times.npy
+    ├── times.npy
+    └── y_pred.npy
 ```
 
 ### Optional Parameters
