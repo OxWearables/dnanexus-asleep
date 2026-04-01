@@ -1,0 +1,76 @@
+{
+  "name": "get-sleep-collate-outputs",
+  "title": "get-sleep-collate-outputs",
+  "summary": "Collates outputs from multiple runs of the get-sleep applet.",
+  "dxapi": "1.0.0",
+  "version": "0.0.1",
+  "openSource": false,
+  "inputSpec": [
+    {
+      "name": "input_file",
+      "label": "Text file listing file IDs to process",
+      "class": "file",
+      "optional": false,
+      "patterns": [
+        "*.txt",
+        "*.csv"
+      ],
+      "help": ""
+    },
+    {
+      "name": "include_files",
+      "label": "File types to collate",
+      "class": "string",
+      "optional": true,
+      "default": "info summary",
+      "help": "Space-separated list of file types to collate. Options: info, summary, predictions, sleep_block, day_summary."
+    }
+  ],
+  "outputSpec": [
+    {
+      "name": "outputs",
+      "class": "array:file",
+      "patterns": [
+        "*"
+      ],
+      "help": ""
+    }
+  ],
+  "runSpec": {
+    "executionPolicy": {
+      "restartOn": {
+        "UnresponsiveWorker": 2,
+        "SpotInstanceInterruption": 3,
+        "ExecutionError": 1
+      },
+      "restartableEntryPoints": "master"
+    },
+    "timeoutPolicy": {
+      "*": {
+        "hours": 72
+      }
+    },
+    "interpreter": "bash",
+    "file": "src/get-sleep-collate-outputs.sh",
+    "distribution": "Ubuntu",
+    "release": "20.04",
+    "version": "0",
+    "assetDepends": [
+      {
+        "id": "record-J76PK7QJ4QpjvZ2zB5j8v9xf"
+      }
+    ]
+  },
+  "access": {
+    "project": "CONTRIBUTE"
+  },
+  "regionalOptions": {
+    "aws:eu-west-2": {
+      "systemRequirements": {
+        "*": {
+          "instanceType": "mem3_ssd1_v2_x4"
+        }
+      }
+    }
+  }
+}

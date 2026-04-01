@@ -1,0 +1,13 @@
+{
+    "name": "get-sleep-asset",
+    "title": "get-sleep-asset",
+    "description": "DNAnexus asset for asleep",
+    "version": "0.0.1",
+    "distribution": "Ubuntu",
+    "release": "20.04",
+    "runSpecVersion": "0",
+    "execDepends": [
+        {"name": "asleep", "package_manager": "pip"},
+        {"name": "openjdk-8-jdk", "package_manager": "apt"}
+    ]
+}

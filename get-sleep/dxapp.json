@@ -1,0 +1,91 @@
+{
+  "name": "get-sleep",
+  "title": "get-sleep",
+  "summary": "A tool to estimate sleep stages from wrist-worn accelerometer data",
+  "dxapi": "1.0.0",
+  "version": "0.0.1",
+  "openSource": false,
+  "inputSpec": [
+    {
+      "name": "input_file",
+      "label": "Input file to process",
+      "class": "file",
+      "optional": false,
+      "patterns": [
+        "*"
+      ],
+      "help": ""
+    },
+    {
+      "name": "min_wear",
+      "label": "Min wear time (hours) for summary statistics",
+      "class": "int",
+      "optional": true,
+      "default": 22,
+      "help": "Minimum wear time in hours to be eligible for summary statistics computation."
+    },
+    {
+      "name": "time_shift",
+      "label": "Time shift (hours)",
+      "class": "string",
+      "optional": true,
+      "default": "0",
+      "help": "Number of hours to shift forward or backward from device time, e.g. +1 or -1."
+    },
+    {
+      "name": "report_light_and_temp",
+      "label": "Report light and temperature",
+      "class": "boolean",
+      "optional": true,
+      "default": false,
+      "help": "If true, adds mean temperature and light columns to the predictions.csv file."
+    }
+  ],
+  "outputSpec": [
+    {
+      "name": "outputs",
+      "class": "array:file",
+      "patterns": [
+        "*"
+      ],
+      "help": ""
+    }
+  ],
+  "runSpec": {
+    "executionPolicy": {
+      "restartOn": {
+        "UnresponsiveWorker": 2,
+        "SpotInstanceInterruption": 3,
+        "ExecutionError": 1
+      },
+      "restartableEntryPoints": "master"
+    },
+    "timeoutPolicy": {
+      "*": {
+        "hours": 2
+      }
+    },
+    "interpreter": "bash",
+    "file": "src/get-sleep.sh",
+    "distribution": "Ubuntu",
+    "release": "20.04",
+    "version": "0",
+    "assetDepends": [
+      {
+        "id": "record-J76PK7QJ4QpjvZ2zB5j8v9xf"
+      }
+    ]
+  },
+  "access": {
+    "project": "CONTRIBUTE"
+  },
+  "regionalOptions": {
+    "aws:eu-west-2": {
+      "systemRequirements": {
+        "*": {
+          "instanceType": "mem3_ssd1_v2_x2"
+        }
+      }
+    }
+  }
+}
