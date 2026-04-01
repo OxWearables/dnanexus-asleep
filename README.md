@@ -2,7 +2,7 @@
 
 Scripts, configuration files, and instructions to create a DNAnexus applet for the Python package `asleep` (https://github.com/OxWearables/asleep) for use on the DNAnexus platform.
 
-## Prerequisites
+## ✅ Prerequisites
 - Python 3.8 or higher
 - The DNAnexus `dx` toolkit: `pip install dxpy`
 - git
@@ -25,9 +25,9 @@ The following shows how to use Anaconda to satisfy the above prerequisites (you 
     pip install dxpy
     ```
 
-You are now ready. You've created an environment called `dxpy` containing the DNAnexus CLI.
+🟢 **You are now ready!** You've created an environment called `dxpy` containing the DNAnexus CLI.
 
-> **Next time**:
+> 🔁 **Next time**:
 > Just open the Anaconda Prompt and run:
 >
 > ```bash
@@ -36,7 +36,7 @@ You are now ready. You've created an environment called `dxpy` containing the DN
 >
 > If you see `(dxpy)` in your prompt, you're good to go.
 
-## DNAnexus Login & Basic Commands
+## 🔐 DNAnexus Login & Basic Commands
 
 Log in to DNAnexus:
 
@@ -58,7 +58,7 @@ Basic DNAnexus commands (prefixed with `dx`) mimic Unix commands:
 
 For more: [DNAnexus CLI Quickstart](https://documentation.dnanexus.com/getting-started/cli-quickstart)
 
-## Building the Applet
+## 🛠️ Building the Applet
 
 1. Clone this repository:
     ```console
@@ -94,7 +94,7 @@ For more: [DNAnexus CLI Quickstart](https://documentation.dnanexus.com/getting-s
     dx build get-sleep
     ```
 
-## Running the Applet
+## ▶️ Running the Applet
 
 To begin, download a sample accelerometer file:
 
@@ -142,7 +142,7 @@ Example with options:
 dx run get-sleep -iinput_file=tiny-sample.cwa.gz -imin_wear=20 -itime_shift="+1"
 ```
 
-## Troubleshooting
+## 🧯 Troubleshooting
 
 - Error: ('destination project is in region aws:xx-xxxx-x but "regionalOptions" do not contain this region. Please, update your "regionalOptions" specification',)
     - Solution: Open **get-sleep/dxapp.json** and search for the `"regionalOptions"` field:
@@ -153,7 +153,7 @@ dx run get-sleep -iinput_file=tiny-sample.cwa.gz -imin_wear=20 -itime_shift="+1"
         ```
         Change `"aws:eu-west-2"` to your project region as indicated in your error message.
 
-## Running on Multiple Files
+## 🔁 Running on Multiple Files
 
 The most straightforward way to process multiple files is to submit one `dx run` command per file. The example below shows how to automate this using standard Unix commands (it also works in the Windows Anaconda Prompt).
 
@@ -178,20 +178,20 @@ xargs -P10 -I {} sh -c "while :; do dx run get-sleep -iinput_file=:{} -y --brief
 
 This will execute `dx run get-sleep ...` for each entry in `my-files.txt`. It will also create a log file `my-jobs.txt` containing the list of submitted job IDs.
 
-### Monitoring Jobs
+### 🔍 Monitoring Jobs
 To monitor the submitted jobs, the `my-jobs.txt` file can be used as follows:
 ```console
 xargs -P10 -I {} sh -c "dx describe {} --json | jq -r .state" < my-jobs.txt | sort | uniq -c
 ```
 
-### Terminating Jobs
+### 🛑 Terminating Jobs
 
 If you need to terminate the submitted jobs, the `my-jobs.txt` file can be used as follows:
 ```console
 xargs -P10 -I {} sh -c "dx terminate {}" < my-jobs.txt
 ```
 
-## Collating Outputs from Multiple Runs
+## 📊 Collating Outputs from Multiple Runs
 
 After running multiple jobs, you may want to merge their output files for further analysis. The `asleep` package includes a secondary CLI tool, `collate_sleep`, made for this purpose. To use it on DNAnexus, you'll need to create a separate applet (you can reuse the already created `get-sleep-asset` asset, avoiding the time-consuming asset building process):
 
@@ -251,7 +251,7 @@ dx run get-sleep-collate-outputs -iinput_file=my-outputs.txt -iinclude_files="in
 
 Available file types: `info`, `summary`, `predictions`, `sleep_block`, `day_summary`.
 
-### Speed Up File Collating by Selecting Only Needed Files
+### 💡 Speed Up File Collating by Selecting Only Needed Files
 
 If you're dealing with hundreds of thousands of output files (e.g. UK Biobank), collating everything may be too slow.
 
@@ -261,7 +261,7 @@ You can speed things up by selecting only the files you need using the `--name` 
 dx find data --path outputs/ --brief --name 'summary.json' > only-summary-outputs.txt
 ```
 
-## Versioning for Reproducibility
+## 📌 Versioning for Reproducibility
 
 To ensure reproducibility and follow best practices, we recommend explicitly pinning the version of the `asleep` package in your asset.
 
